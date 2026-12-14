@@ -79,10 +79,9 @@ total = sum(
     )
 )
 size = cw.get("context_window_size")
-pct = cw.get("used_percentage")
-# used_percentage が来ていない間は使用量と上限から自前で割合を出す
-if pct is None and size and total:
-    pct = total * 100 / size
+# 1M コンテキストでは used_percentage が context_window_size と別の分母で来るため、
+# 表示中の使用量/上限と揃うよう自前で割合を出す。出せないときだけ used_percentage を使う
+pct = total * 100 / size if size and total else cw.get("used_percentage")
 if pct is not None or total:
     tok = f"{BOLD}{fmt_tokens(total) if total else '-'}{RESET}"
     if size:
