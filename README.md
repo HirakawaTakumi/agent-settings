@@ -16,6 +16,7 @@ Claude Code、Codex、DeepSeek Harnessの個人設定。Claude CodeとCodexは�
 ├── CLAUDE.md -> AGENTS.md     # 中身が分岐したら実ファイル化
 ├── .agents/
 │   └── skills/                # エージェント共通のスキル(実体)
+│       ├── muse/SKILL.md         # ローカルMuseへの委任（Windows）
 │       └── pr-review/SKILL.md
 ├── .claude/
 │   ├── settings.json          # モデル / effortLevel / テーマ・TUI / ステータスライン / プラグイン
@@ -27,6 +28,12 @@ Claude Code、Codex、DeepSeek Harnessの個人設定。Claude CodeとCodexは�
 ```
 
 スキルは `.agents/skills/` にだけ配置。`.claude/` と `.codex/` にはそのエージェント固有の設定のみ。
+
+## Museスキル（Windows）
+
+[共通スキルのmuse](.agents/skills/muse/SKILL.md)を使うと、`$muse このコードをレビューして` のようにローカルMuseに依頼できる。Windows版Codexでは`.agents/skills/muse`をフォルダごと`~/.codex/skills/muse`に配置する。既定は読み取り専用。DSHのデスクトップ会話には追記されない。
+
+Node.js、Windows版DSH、起動済みのMuseサーバー（`127.0.0.1:18099`、モデル`stock`）が必要。別のPCでは`scripts/muse.cjs`のDSHと`api_tokens.yml`の参照先を確認する。認証情報はリポジトリに含めない。
 
 ## DeepSeek Harnessのセットアップ
 

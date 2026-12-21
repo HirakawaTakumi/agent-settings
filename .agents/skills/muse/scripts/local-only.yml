@@ -1,0 +1,12 @@
+- id: agent-default-model
+  config:
+    provider: muse-local
+    model: stock
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: session-title-llm
+  disabled: true

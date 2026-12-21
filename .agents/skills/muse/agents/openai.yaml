@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muse"
+  short_description: "ローカルMuseにコードの調査・レビュー・実装を依頼する"
+  default_prompt: "$muse このプロジェクトをレビューして、不具合と再現手順を報告して。"
